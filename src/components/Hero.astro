@@ -1,0 +1,133 @@
+---
+---
+
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+  <!-- Animated background particles -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="particle" style="left: 10%; animation-delay: 0s; animation-duration: 12s;"></div>
+    <div class="particle" style="left: 20%; animation-delay: 2s; animation-duration: 10s;"></div>
+    <div class="particle" style="left: 35%; animation-delay: 4s; animation-duration: 14s;"></div>
+    <div class="particle" style="left: 50%; animation-delay: 1s; animation-duration: 11s;"></div>
+    <div class="particle" style="left: 65%; animation-delay: 3s; animation-duration: 13s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 5s; animation-duration: 9s;"></div>
+    <div class="particle" style="left: 90%; animation-delay: 2.5s; animation-duration: 15s;"></div>
+  </div>
+
+  <!-- Gradient orbs -->
+  <div class="absolute top-1/4 -left-32 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse"></div>
+  <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 1.5s;"></div>
+
+  <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+    <!-- Terminal-style greeting -->
+    <div class="inline-block mb-6 px-4 py-2 bg-bg-card rounded-lg border border-border font-mono text-sm text-text-secondary">
+      <span class="text-accent">~$</span> <span id="typed-greeting" class="text-primary-light"></span><span class="cursor text-primary-light">|</span>
+    </div>
+
+    <h1 class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight">
+      <span class="block hero-line" style="animation-delay: 0.5s;">Mauricio</span>
+      <span class="block gradient-text hero-line" style="animation-delay: 0.8s;">Ayllón Varela</span>
+    </h1>
+
+    <p class="text-xl md:text-2xl text-text-secondary mb-8 hero-line" style="animation-delay: 1.1s;">
+      Software Engineer
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-3 mb-10 hero-line" style="animation-delay: 1.4s;">
+      <span class="px-3 py-1 bg-bg-card border border-border rounded-full text-sm text-text-secondary">React</span>
+      <span class="px-3 py-1 bg-bg-card border border-border rounded-full text-sm text-text-secondary">Spring</span>
+      <span class="px-3 py-1 bg-bg-card border border-border rounded-full text-sm text-text-secondary">React Native</span>
+      <span class="px-3 py-1 bg-bg-card border border-border rounded-full text-sm text-text-secondary">TypeScript</span>
+      <span class="px-3 py-1 bg-bg-card border border-border rounded-full text-sm text-text-secondary">Node.js</span>
+    </div>
+
+    <div class="flex items-center justify-center gap-4 hero-line" style="animation-delay: 1.7s;">
+      <a href="#contact" class="px-6 py-3 bg-primary hover:bg-primary-dark text-white rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:shadow-primary/25 hover:-translate-y-0.5">
+        Get in Touch
+      </a>
+      <a href="#projects" class="px-6 py-3 border border-border hover:border-primary-light text-text-secondary hover:text-primary-light rounded-lg font-medium transition-all duration-300 hover:-translate-y-0.5">
+        View Projects
+      </a>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float">
+    <a href="#about" class="text-text-secondary hover:text-primary-light transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+    </a>
+  </div>
+</section>
+
+<style>
+  .particle {
+    position: absolute;
+    bottom: -10px;
+    width: 6px;
+    height: 6px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    opacity: 0;
+    animation: particle-float linear infinite;
+  }
+  .particle:nth-child(odd) {
+    width: 4px;
+    height: 4px;
+    background: var(--color-accent);
+  }
+
+  @keyframes hero-appear {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-line {
+    opacity: 0;
+    animation: hero-appear 0.8s ease forwards;
+  }
+</style>
+
+<script>
+  // Typing effect
+  const greetings = [
+    'Hello, I\'m Mauricio',
+    'Hola, soy Mauricio',
+    'console.log("Welcome!")',
+    'npm run portfolio',
+  ];
+  let greetingIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+  const typedEl = document.getElementById('typed-greeting');
+
+  function type() {
+    const current = greetings[greetingIndex];
+    if (!typedEl) return;
+
+    if (!isDeleting) {
+      typedEl.textContent = current.substring(0, charIndex + 1);
+      charIndex++;
+      if (charIndex === current.length) {
+        setTimeout(() => { isDeleting = true; type(); }, 2000);
+        return;
+      }
+    } else {
+      typedEl.textContent = current.substring(0, charIndex - 1);
+      charIndex--;
+      if (charIndex === 0) {
+        isDeleting = false;
+        greetingIndex = (greetingIndex + 1) % greetings.length;
+      }
+    }
+    setTimeout(type, isDeleting ? 40 : 80);
+  }
+
+  setTimeout(type, 1000);
+</script>
